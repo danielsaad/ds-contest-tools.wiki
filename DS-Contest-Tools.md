@@ -1,5 +1,3 @@
-# DS Contest Tools
-
 Bem-vindo à página inicial da ferramenta de criação de problemas competitivos!
 
 Se você é um organizador de competições, um criador de problemas ou um professor interessado em projetar desafios de programação para seus alunos, você veio ao lugar certo. Nossa ferramenta de linha de comando oferece todas as informações necessárias para que você possa aproveitá-la ao máximo e criar problemas competitivos de forma fácil e eficiente!
