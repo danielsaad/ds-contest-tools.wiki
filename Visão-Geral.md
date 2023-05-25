@@ -1,5 +1,3 @@
-# Visão Geral
-
 Estas ferramentas para preparação de *contests* são inspiradas na suíte de ferramentas `ejtools`, elaborada pelo Prof. Edson Alves (UnB/FGA), mas elas seguem uma abordagem diferente, uma vez que são baseadas na biblioteca `testlib`, utilizada na preparação de problemas do `Codeforces` e desenvolvida por Mike Mirzayanov.
 
 Atualmente, esta coleção de ferramentas suportam a exportação de problemas para os seguintes sistemas:
@@ -51,7 +49,7 @@ Para termos certeza de que não há nenhuma entrada que exceda os limites do pro
 
 Para elaborar o corretor, é necessário codificar o arquivo `src/checker.cpp`. É possível criar corretores especiais de problemas utilizando a `testlib`.
 
-### Testlib
+### Biblioteca Testlib
 
 A `testlib` facilita o processo de elaboração de corretores especiais e a geração e validação de casos de testes. Sua documentação pode ser facilmente encontrada em seu [repositório](https://github.com/MikeMirzayanov/testlib). 
 
