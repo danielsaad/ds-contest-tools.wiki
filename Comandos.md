@@ -47,7 +47,7 @@ Uso: `ds-contest-tools convert_to [-o <diretorio>] <format> <problem_dir>`
 Opções:
 - **-o, --output-dir <diretorio>**: Define um diretório de saída para o problema convertido. No caso da conversão para o Polygon, define o ID do problema no arquivo `problem.json` para uso futuro.
 
-### convert_from
+## convert_from
 
 Converte para o formato da ferramenta o problema com um dos seguintes formatos:
 - *Polygon*: Baixa o pacote mais recente e pronto do Linux na pasta do problema e o utiliza para a conversão. Requisições adicionais à API são feitas para encontrar o nome dos arquivos fonte e o tipo do problema.
