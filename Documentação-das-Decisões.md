@@ -1,25 +1,26 @@
-# Estrutura do projeto
+# Estrutura da ferramenta
 
-A estrutura de arquivos do projeto foi definida com o objetivo de empacotar a ferramenta e criar uma CLI correspondente. A organização de pastas é a seguinte:
+A estrutura de arquivos da ferramenta foi definida com o objetivo de empacotar a ferramenta e criar uma CLI a partir dela. Dessa forma, a organização de pastas se tornou a seguinte:
 
-- `LICENSE`: Arquivo de licença do projeto.
-- `README.md`: Arquivo de apresentação do projeto.
-- `pyproject.toml`: Arquivo de configuração que define o conteúdo, metadados e dependências do pacote. Optou-se por utilizar o `pyproject.toml` em vez do `setup.py`, seguindo os novos padrões definidos na [PEP 621](https://packaging.python.org/en/latest/specifications/declaring-project-metadata/#declaring-project-metadata).
-- `MANIFEST.in`: Arquivo que especifica quais arquivos devem ser incluídos no pacote.
-- `ds_contest_tools/`: Pasta que contém o código fonte da ferramenta.
-- `run.py`: Arquivo de inicialização da CLI, sem a necessidade de instalar o pacote.
-- `legacy_converter.py`: Arquivo que contém a função responsável pela conversão de problemas legados para o novo formato de problemas da ferramenta.
+- `LICENSE`: Arquivo de licença da ferramenta.
+- `README.md`: Arquivo de introdução da ferramenta.
+- `pyproject.toml`: Arquivo de configuração que define o conteúdo, metadados e dependências do pacote da ferramenta. Optou-se por utilizar o `pyproject.toml` em vez do `setup.py`, seguindo os novos padrões definidos na [PEP 621](https://packaging.python.org/en/latest/specifications/declaring-project-metadata/#declaring-project-metadata).
+- `MANIFEST.in`: Arquivo de configuração que especifica quais arquivos e diretórios devem ser incluídos durante o empacotamento da ferramenta.
+- `ds_contest_tools/`: Diretório que contém o código fonte e os arquivos da ferramenta.
+- `run.py`: Arquivo de inicialização da CLI sem a necessidade de instalar o pacote.
+- `legacy_converter.py`: Arquivo responsável pela conversão de problemas legados para o novo formato de problemas da ferramenta.
 
 # Estrutura dos problemas
 
-A estrutura dos problemas foi projetada visando facilitar a criação de novos problemas e o uso da ferramenta. Ao iniciar um problema, a estrutura de pastas e arquivos a serem utilizados é a seguinte:
+A estrutura de arquivo dos problemas foi projetada visando facilitar a criação de novos problemas e o uso da ferramenta. Ao iniciar um problema, os seguintes arquivos e pastas são criados:
 
-- `src/`: Pasta que deve conter as soluções, geradores, validadores, interatores (se aplicável) e verificadores do problema.
+- `src/`: Pasta que deve conter as soluções, geradores, validadores, interatores (se aplicável) e checkers do problema.
   - As soluções devem ser definidas no arquivo `problem.json` para que a ferramenta possa reconhecê-las. Isso permite dividir as soluções em categorias específicas.
-  - Os validadores, interatores e verificadores devem seguir nomes padrão para que a ferramenta possa identificá-los corretamente, dispensando a necessidade de especificar seus nomes no arquivo `problem.json`.
-  - A linha de comando para executar os geradores, juntamente com seus argumentos, deve ser incluída no arquivo `script.sh`, que será executado pela ferramenta.
+  - Os validadores, interatores e checkers devem seguir nomes padrão para que a ferramenta possa identificá-los corretamente, dispensando a necessidade de especificá-los no arquivo `problem.json`.
+  - A linha de comando para executar os geradores deve ser incluída no arquivo `script.sh`, que será executado pela ferramenta. A ferramenta aceita multigeradores e geradores únicos.
 - `statement/`: Pasta que deve conter o enunciado do problema. Está dividida em vários arquivos para facilitar a edição do enunciado.
-- `Makefile`: Arquivo contendo comandos para compilar e executar os binários do problema.
+  - Arquivos de imagem que forem utilizados no enunciado devem ser colocados na pasta raiz do problema.
+- `Makefile`: Arquivo contendo comandos para compilar e executar os binários do problema. Não é necessário rodar o Makefile para utilizar a ferramenta.
 - `problem.json`: Arquivo que contém informações do problema, como nome, descrição, limites de tempo e memória, entre outros.
 - `maratona.cls`: Arquivo que contém a classe LaTeX para gerar o PDF do problema.
 
@@ -27,11 +28,11 @@ Além disso, a ferramenta suporta dois tipos de problemas: interativos e não in
 
 # Estrutura dos módulos
 
-A estrutura dos módulos foi projetada visando facilitar a criação de novos módulos e o uso da ferramenta. Nessa estrutura, os arquivos presentes no diretório da pasta `ds_contest_tools` são responsáveis pelo processamento dos comandos. Por outro lado, os arquivos localizados na pasta `parsers` configuram a CLI e utilizam os arquivos do `ds_contest_tools` para processar os comandos.
+A estrutura dos módulos foi projetada visando facilitar a criação de novos módulos. Nessa estrutura, os arquivos presentes no diretório da pasta `ds_contest_tools` são responsáveis pelo processamento dos comandos. Já os arquivos localizados na pasta `parsers`, submódulo de `ds_contest_tools`, configuram os comandos da ferramenta.
 
-Essa organização permite adicionar novos comandos e módulos à ferramenta sem a necessidade de alterar os arquivos existentes. Caso seja necessário realizar alguma modificação, é possível fazê-lo de forma isolada, sem afetar outros arquivos.
+Essa organização permite adicionar novos comandos e módulos  na ferramenta sem a necessidade de alterar os arquivos existentes. Caso seja necessário realizar alguma modificação, é possível fazê-lo de forma isolada, sem afetar outros arquivos.
 
-Além disso, as pastas `Maratona` e `files` contêm arquivos auxiliares da ferramenta, como a classe LaTeX para a geração do PDF do problema e a estrutura de pastas dos problemas.
+Além disso, as pastas `Maratona` e `files`, dentro de `ds_contest_tools`, contêm arquivos auxiliares da ferramenta, como a classe LaTeX para a geração do PDF do problema e a estrutura de pastas dos problemas a ser copiada quando um problema é iniciado.
 
 # Estrutura dos parsers
 
@@ -43,7 +44,7 @@ Além disso, existe um arquivo chamado `common.py` que contém funções comuns 
 
 ## `boca.py`
 
-Este módulo contém as funções responsáveis pela conversão de um problema para o formato BOCA, incluindo a criação do pacote BOCA e a compactação do pacote.
+Este módulo contém as funções responsáveis pela conversão de um problema para o formato BOCA, incluindo a criação e compactação do pacote BOCA
 
 ## `checker.py`
 
@@ -51,7 +52,7 @@ Este módulo contém as funções responsáveis pela conversão de um problema p
 
 ## `config.py`
 
-Este módulo contém as funções e constantes necessárias para a configuração de certos parâmetros da ferramenta, como a definição de informações do PDF.
+Este módulo contém as funções e constantes necessárias para a configuração de certos parâmetros da ferramenta, como a definição das informações gerais do PDF.
 
 ## `contest.py`
 
@@ -59,9 +60,7 @@ Este módulo engloba as funções responsáveis pela geração de maratonas a pa
 
 ## `ds_contest_tools.py`
 
-Este módulo reúne os parsers responsáveis pela criação dos comandos da ferramenta e pela execução das funções correspondentes a cada comando. 
-
-Essa estrutura permite a adição de novos parsers sem a necessidade de modificar os arquivos existentes.
+Este módulo reúne os parsers responsáveis pela criação dos comandos da ferramenta e pela execução das funções correspondentes a cada comando, criando a CLI da ferramenta.
 
 ## `fileutils.py`
 
@@ -81,15 +80,15 @@ Este módulo engloba funções responsáveis pela criação dos arquivos LaTeX n
 
 ## `logger.py`
 
-Este módulo trata das funções relacionadas ao registro de logs da ferramenta, como a criação de arquivos e a escrita nos logs. 
+Este módulo contém as funções relacionadas ao registro de logs da ferramenta, como a criação dos arquivos e escrita dos logs. 
 
 ## `metadata.py`
 
-Este módulo contém as classes utilizadas para a construção de problemas, como a classe `Paths`, que armazena os caminhos para os arquivos do problema, e a classe `Solution`, que contém as informações de uma solução utilizadas na criação do relatório da ferramenta.
+Este módulo contém classes que facilitam o uso de metadados da ferramenta, permitindo uma melhor recuperação de informações a serem utilizadas em vários módulos. Essas classes proporcionam uma forma organizada e eficiente de lidar com os metadados, simplificando o acesso e manipulação das informações relevantes em diferentes partes do código.
 
 ## `pdfutils.py`
 
-Este módulo engloba funções relacionadas à manipulação de arquivos PDF. A partir dos arquivos LaTeX gerados, é possível criar o PDF do problema e o PDF da maratona nesse módulo.
+Este módulo engloba funções relacionadas à manipulação de arquivos PDF a partir dos arquivos LaTeX gerados pelo módulo `latexutils.py`.
 
 ## `polygon_connection.py`
 
@@ -97,11 +96,11 @@ Este módulo é responsável por estabelecer a conexão entre a ferramenta e o P
 
 ## `polygon_converter.py`
 
-Este módulo contém as funções responsáveis pela conversão de um problema do Polygon para o formato da ferramenta.
+Este módulo contém as funções responsáveis por converter um problema do Polygon para o formato da ferramenta. Dessa forma, ele é responsável por buscar os pacotes corretos de um problema e converter os arquivos em um problema da ferramenta.
 
 ## `polygon_submitter.py`
 
-Este módulo é utilizado para obter a lista de requisições a serem feitas ao Polygon. Contém funções responsáveis pela comunicação com o Polygon, reunindo todas as funções relacionadas a essa integração.
+Este módulo contém as funções responsáveis por enviar um problema da ferramenta para o Polygon. Dessa forma, ele gera a lista de requisições a serem enviadas para o Polygon e todas as funcionalidades relacionadas a essa envio.
 
 ## `sqtpm.py`
 
@@ -109,7 +108,7 @@ Este módulo contém as funções de conversão de problemas para o formato SQTP
 
 ## `toolchain.py`
 
-Este módulo engloba as funções relacionadas à cadeia de ferramentas utilizadas pela ferrament
+Este módulo contém as funções responsáveis por inicializar e construir um problema, incluindo a compilação dos binários e a geração e validação dos arquivos de entrada e saída.
 
 ## `utils.py`
 
