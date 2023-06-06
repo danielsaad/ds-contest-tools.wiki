@@ -1,3 +1,5 @@
+Bem-vindo à página de comandos da ferramenta! Aqui, você encontrará as descrições das funcionalidades e recursos que os comandos oferecem para criar e converter os problemas.
+
 ## init
 
 O comando `init` é utilizado para inicializar um problema com os arquivos e diretórios necessários.
