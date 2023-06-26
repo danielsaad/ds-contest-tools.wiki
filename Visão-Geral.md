@@ -1,16 +1,16 @@
 Estas ferramentas para preparação de *contests* são inspiradas na suíte de ferramentas `ejtools`, elaborada pelo Prof. Edson Alves (UnB/FGA), mas elas seguem uma abordagem diferente, uma vez que são baseadas na biblioteca `testlib`, utilizada na preparação de problemas do `Codeforces` e desenvolvida por Mike Mirzayanov.
 
-Atualmente, esta coleção de ferramentas suportam a exportação de problemas para os seguintes sistemas:
+Atualmente, esta coleção de ferramentas suporta a exportação de problemas para os seguintes sistemas:
 * BOCA
 * Polygon
 * SQTPM
 
 ## Preparação dos problemas
 
-A preparação de um problema segue cinco etapas, que não precisam ser feitas em ordem. Elas consistem de:
+A preparação de um problema segue cinco etapas, que não precisam ser realizadas necessariamente na ordem descrita. Elas consistem em:
 * Configuração do arquivo `problem.json`;
-* Elaboração do enunciado;
-* Elaboração da solução esperada;
+* Elaboração do enunciado do problema;
+* Elaboração da solução esperada para o problema;
 * Elaboração dos casos de teste;
 * Elaboração do validador dos casos de teste;
 * Elaboração do corretor.
@@ -25,7 +25,7 @@ A elaboração do enunciado pode ser feita diretamente através dos arquivos LaT
 
 ### Elaboração das soluções esperadas
 
-Todo problema deve possuir uma solução principal, que deve ser codificada dentro da pasta *src*, em conjunto com outras possíveis soluções. Após isso, elas devem ser definidas no arquivo `problem.json`.
+Todo problema deve possuir uma solução principal, que deve ser codificada e colocada na pasta *src*, em conjunto com outras possíveis soluções. Após isso, os campos referentes aos tipos de soluções devem ser preenchidos no arquivo `problem.json`.
 
 ### Elaboração dos casos de teste
 
