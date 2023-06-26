@@ -11,7 +11,7 @@ pip install ds-contest-tools
 
 Para instalar a ferramenta a partir do código-fonte, siga os passos abaixo:
 
-1. Instale os pré-requisitos da ferramenta e rode o comando abaixo para instalar os módulos necessários:
+1. Instale os pré-requisitos da ferramenta e execute o comando abaixo para instalar os módulos necessários:
 
 ```bash
 pip install setuptools wheel
