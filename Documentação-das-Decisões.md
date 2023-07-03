@@ -48,7 +48,7 @@ Este módulo contém as funções responsáveis pela conversão de um problema p
 
 ## `checker.py`
 
-
+Este módulo é responsável pela execução das soluções e pela verificação das respostas esperadas para as soluções elaboradas.
 
 ## `config.py`
 
@@ -68,7 +68,7 @@ Este módulo contém funções relacionadas à manipulação de arquivos utiliza
 
 ## `htmlutils.py`
 
-
+Este módulo é responsável por gerar um relatório visual a partir das informações geradas pelo módulo *checker.py*. 
 
 ## `jsonutils.py`
 
