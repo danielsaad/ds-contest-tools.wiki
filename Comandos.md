@@ -18,7 +18,7 @@ Uso: `ds-contest-tools build [-a] [-s <solucao>] [-c <numero-cpus>] [-p] [-i] <p
 Opções:
 - **-a, --all**: Constrói o problema utilizando todas as soluções.
 - **-s, --specific <solucao>**: Constrói o problema utilizando apenas uma solução específica, indicada pelo `<solucao>`.
-- **-c, --cpu-count <numero-cpus>**: Define o número de núcleos a serem utilizados ao construir o problema, indicado por `<numero-cpus>`.
+- **-c, --cpu-count <qtde-threads>**: Define a quantidade de *threads* a serem criadas na execução das soluções do problema, indicado por `<qtde-threads>`.
 - **-p, --pdf**: Gera apenas os PDFs do problema.
 - **-i, --io**: Gera apenas os arquivos de entrada/saída do problema.
 
