@@ -17,7 +17,7 @@ A preparação de um problema segue cinco etapas, que não precisam ser realizad
 
 ### Configuração do arquivo JSON
 
-O arquivo `problem.json` criado na inicialização dos problemas contém todos os metadados importantes para geração do problema e do PDF. Os campos são bem intuitivos e basta preenchê-los manualmente.
+O arquivo `problem.json` criado na inicialização dos problemas contém todos os metadados importantes para a geração do problema e do PDF. Os campos são bem intuitivos e basta preenchê-los manualmente.
 
 ### Elaboração do enunciado
 
@@ -37,7 +37,7 @@ generator 100 123
 generator 100 987
 ```
 
-Nesse exemplo, `multigenerator` é o nome de um gerador de múltiplos casos de teste e `generator` é o nome de um gerador único. É possível usar quantos comandos generator forem necessários, cada um com seus próprios argumentos.
+Nesse exemplo, `multigenerator` é o nome de um gerador de múltiplos casos de teste e `generator` é o nome de um gerador único. É possível utilizar quantos comandos *generator* forem necessários, cada um com seus próprios argumentos.
 
 Além disso, é possível utilizar a `testlib` para codificar o gerador.
 
