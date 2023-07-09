@@ -13,7 +13,7 @@ Opções:
 
 O comando `build` é utilizado para construir os problemas. Por padrão, constrói um problema utilizando apenas a solução principal.
 
-Uso: `ds-contest-tools build [-a] [-s <solucao>] [-c <numero-cpus>] [-p] [-i] <problem_dir>`
+Uso: `ds-contest-tools build [-a] [-s <solucao>] [-c <numero-cpus>] [-p] [-i] [-nv] [-ng] <problem_dir>`
 
 Opções:
 - **-a, --all**: Constrói o problema utilizando todas as soluções.
@@ -21,6 +21,8 @@ Opções:
 - **-c, --cpu-count <qtde-threads>**: Define a quantidade de *threads* a serem criadas na execução das soluções do problema, indicado por `<qtde-threads>`.
 - **-p, --pdf**: Gera apenas os PDFs do problema.
 - **-i, --io**: Gera apenas os arquivos de entrada/saída do problema.
+- **-nv, --no-validator**: Constrói o problema sem validar os casos de teste.
+- **-ng, --no-generator**: Ao compilar um problema, os casos de teste são redefinidos no diretório input. Ao usar essa opção, os casos de teste são mantidos, pois o gerador não é chamado. É importante usá-la caso os testes sejam criados manualmente, caso contrário, eles serão apagados.
 
 ## contest
 
