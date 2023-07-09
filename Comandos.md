@@ -33,6 +33,7 @@ Uso: `ds-contest-tools contest [-p] [-i] <problem_dir [problem_dir...]> <contest
 Opções:
 - **-p, --pdf**: Gera apenas os PDFs da maratona.
 - **-i, --io**: Gera apenas os arquivos de entrada/saída dos problemas da maratona.
+- **--author**: Insere o nome do autor dos problemas no PDF.
 
 ## convert_to
 
