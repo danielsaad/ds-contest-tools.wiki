@@ -1,19 +1,19 @@
-Bem-vindo à página de comandos da ferramenta! Aqui, você encontrará as descrições das funcionalidades e recursos que os comandos oferecem para criar e converter os problemas.
+Bem-vindo à página de comandos da ferramenta! Aqui você encontrará informações detalhadas sobre as funcionalidades e recursos dos comandos disponíveis para criar e converter problemas. 
 
 ## init
 
-O comando `init` é utilizado para inicializar um problema com os arquivos e diretórios necessários.
+O comando `init` é utilizado para inicializar um problema com os arquivos e diretórios para começar a construção do problema.
 
 Uso: `ds-contest-tools init [-i] <problem_dir>`
 
 Opções:
-- **-i**: Inicializa um problema interativo. Nesse caso, os testes de exemplo são definidos por arquivos de entrada/saída com a extensão `.interactive`.
+- **-i**, **--interactive**: Inicializa um problema interativo. Nesses problemas, os casos de teste utilizados na descrição do problema são definidos por arquivos de entrada/saída com a extensão `.interactive`, caso sejam necessários.
 
 ## build
 
 O comando `build` é utilizado para construir os problemas. Por padrão, constrói um problema utilizando apenas a solução principal.
 
-Uso: `ds-contest-tools build [-a] [-s <solucao>] [-c <numero-cpus>] [-p] [-i] [-nv] [-ng] <problem_dir>`
+Uso: `ds-contest-tools build [-a] [-s <solucao>] [-c <numero-cpus>] [-p] [-i] [-nv] [-ng] [-nv] [-no] [-ngvoc] <problem_dir>`
 
 Opções:
 - **-a, --all**: Constrói o problema utilizando todas as soluções.
@@ -23,6 +23,9 @@ Opções:
 - **-i, --io**: Gera apenas os arquivos de entrada/saída do problema.
 - **-nv, --no-validator**: Constrói o problema sem validar os casos de teste.
 - **-ng, --no-generator**: Ao compilar um problema, os casos de teste são redefinidos no diretório input. Ao usar essa opção, os casos de teste são mantidos, pois o gerador não é chamado. É importante usá-la caso os testes sejam criados manualmente, caso contrário, eles serão apagados.
+- **-no, --no-output**: Constrói o problema sem gerar as saídas dos casos de teste.
+- **-nc, --no-checker**: Constrói o problema sem utilizar o checker nos casos de teste.
+- **-ngvoc**: Gera apenas os executáveis e os PDFs do problema.
 
 ## contest
 
@@ -47,10 +50,11 @@ Converte o problema para um dos seguintes formatos:
     - Os casos de teste com o mesmo índice serão sobrescritos.
     - O script será sobrescrito se uma solicitação de script foi feita.
 
-Uso: `ds-contest-tools convert_to [-o <diretorio>] <format> <problem_dir>`
+Uso: `ds-contest-tools convert_to [-o <diretorio>] [-m] <format> <problem_dir>`
 
 Opções:
 - **-o, --output-dir <diretorio>**: Define um diretório de saída para o problema convertido. No caso da conversão para o Polygon, define o ID do problema no arquivo `problem.json` para uso futuro.
+- **-m, --manual-tests**: Converte os casos de teste para o Polygon sem utilizar o script gerador.
 
 ## convert_from
 
